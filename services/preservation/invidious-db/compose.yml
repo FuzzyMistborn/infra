@@ -1,7 +1,7 @@
 ---
 services:
   invidious-db:
-    image: pgautoupgrade/pgautoupgrade:18.7-alpine
+    image: pgautoupgrade/pgautoupgrade:19.0-alpine
     container_name: invidious-db
     volumes:
       - "{{ appdata_path }}/invidious/data:/var/lib/postgresql"
