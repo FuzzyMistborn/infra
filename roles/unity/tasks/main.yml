@@ -14,7 +14,7 @@
 - name: Update udev
   ansible.builtin.shell: "sudo udevadm control --reload-rules && sudo udevadm trigger"
 
-#### DIUN
+#### Config Directories
 - name: Create config directories
   ansible.builtin.file:
     path: /home/{{ main_username }}/{{ item }}
