@@ -14,7 +14,7 @@ services:
       - CACHE_ENABLED=true
       - SQLITE_PATH=/app/data/cache.db
       - CACHE_SYNC_TTL_MS=30000
-      - DEFAULT_TIMEZONE=America/New_York
+      - DEFAULT_TIMEZONE={{ ntp_timezone }}
       - NODE_ENV=development
     volumes:
       - "{{ appdata_path }}/yourdav:/app/data"

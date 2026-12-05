@@ -71,7 +71,7 @@ services:
     volumes:
       - "{{ appdata_path }}/recyclarr/config:/config"
     environment:
-      - TZ=America/New_York
+      - TZ={{ ntp_timezone }}
     networks:
       - arr-net
     security_opt:
@@ -130,6 +130,26 @@ services:
     security_opt:
       - no-new-privileges:true
     restart: always
+  tidarr:
+    image: cstaelen/tidarr:1.2.9
+    container_name: tidarr
+    ports:
+      - 8484:8484
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - NAVIDROME_URL=https://music.{{ secret_personal_url }}
+      - NAVIDROME_USER={{ secret_tidarr_navidrome_user }}
+      - NAVIDROME_PASSWORD={{ secret_tidarr_navidrome_pw }}
+    volumes:
+      - "{{ appdata_path }}/tidarr/config:/shared"
+      - /mnt/Media/Music/Navidrome:/music
+      - /mnt/scratch/music:/shared/.processing
+    restart: unless-stopped
+    networks:
+      - arr-net
+    security_opt:
+      - no-new-privileges:true
 
 networks:
   arr-net:
