@@ -1,0 +1,23 @@
+---
+services:
+  mealie:
+    image: ghcr.io/mealie-recipes/mealie:v3.31.0
+    container_name: mealie
+    ports:
+      - 9925:9000
+    volumes:
+      - "{{ appdata_path }}/mealie:/app/data/"
+    environment:
+      - ALLOW_SIGNUP=false
+      - PUID=1000
+      - PGID=1000
+      - TZ={{ ntp_timezone }}
+      - BASE_URL=https://mealie.{{ secret_personal_internal_url }}
+    networks:
+      - mealie-net
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+networks:
+  mealie-net:
