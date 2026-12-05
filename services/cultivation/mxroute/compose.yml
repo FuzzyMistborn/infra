@@ -1,46 +1,43 @@
 ---
 services:
-  mxroute:
-    image: registry.gitlab.com/tomhello56/mxroute-alias-manager:latest
-    container_name: mxroute
-    ports:
-      - 5001:5001
-    volumes:
-      - "{{ appdata_path }}/mxroute:/app/data"
-    restart: unless-stopped
-    labels:
-      - diun.enable=true
-      - diun.regopt=docker.io
-    environment:
-      - TZ={{ ntp_timezone }}
-      - SECURE_COOKIES=true
-      - MXROUTE_SERVER={{ secret_snapraid_smtp_host }}
-      - MXROUTE_USERNAME={{ secret_mxroute_login }}
-      - MXROUTE_API_KEY={{ secret_mxroute_api_key }}
-      - MXALIAS_SECRET_KEY={{ secret_mxroute_secret_key }}
-      - ALLOWED_DOMAINS={{ secret_personal_internal_url }},sl.{{ secret_personal_internal_url }},fuzzymistborn.com,sl.fuzzymistborn.com
-      - INITIAL_SETUP_TOKEN={{ secret_mxroute_setup_token }}
-    networks:
-      - mxroute-net
-    security_opt:
-      - no-new-privileges:true
-  bitwarden-mxroute-server:
-    container_name: bitwarden-mxroute-server
-    image: ghcr.io/bfpimentel/bitwarden-mxroute-server:v1.3.0
+  eag-api:
+    image: ghcr.io/bfpimentel/eag-api:v3.0.0
+    container_name: eag-api
     ports:
       - 6123:6123
     environment:
+      - TZ={{ ntp_timezone }}
       - SERVER_API_TOKEN={{ secret_mxroute_bitwarden_token }}
+      - ALIAS_PROVIDER=mxroute
       - MXROUTE_SERVER={{ secret_snapraid_smtp_host }}
       - MXROUTE_USERNAME={{ secret_mxroute_login }}
       - MXROUTE_API_KEY={{ secret_mxroute_bitwarden_api_key }}
-      - DEBUG=false
+      # The API sits behind TLS termination, so the web UI's https origin must be listed
+      - EAG_ALLOWED_ORIGINS=https://mxroute.{{ secret_personal_internal_url }}
     networks:
-      - bitwarden-mxroute-net
+      - eag-net
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+  eag-web:
+    image: ghcr.io/bfpimentel/eag-web:v3.0.0
+    container_name: eag-web
+    ports:
+      - 6124:6124
+    environment:
+      - TZ={{ ntp_timezone }}
+      - SERVER_ADDRESS=http://eag-api:6123
+    volumes:
+      # Both files come from config-eag/ and add a domain dropdown to the UI
+      - "{{ appdata_path }}/eag/default.conf.template:/etc/nginx/templates/default.conf.template:ro"
+      - "{{ appdata_path }}/eag/eag-domains.js:/usr/share/nginx/html/eag-domains.js:ro"
+    depends_on:
+      - eag-api
+    networks:
+      - eag-net
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
 
 networks:
-  mxroute-net:
-  bitwarden-mxroute-net:
+  eag-net:
