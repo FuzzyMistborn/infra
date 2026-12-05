@@ -186,12 +186,6 @@ sonarr.{{ secret_personal_url }} {
 	tls /home/{{ main_username }}/lego/certificates/external.crt /home/{{ main_username }}/lego/certificates/external.key
 	import headers
 }
-# Invidious
-video.{{ secret_personal_url }} {
-	reverse_proxy http://192.168.50.21:3500
-	tls /home/{{ main_username }}/lego/certificates/external.crt /home/{{ main_username }}/lego/certificates/external.key
-	import headers
-}
 
 ######
 # Adguard (Honor)
@@ -209,6 +203,12 @@ adguard2.{{ secret_personal_internal_url }} {
 # Llama
 ai.{{ secret_personal_internal_url }} {
 	reverse_proxy http://192.168.50.25:3010
+	tls /home/{{ main_username }}/lego/certificates/internal.crt /home/{{ main_username }}/lego/certificates/internal.key
+	import headers
+}
+# Aurral
+aurral.{{ secret_personal_internal_url }} {
+	reverse_proxy http://192.168.50.20:3001
 	tls /home/{{ main_username }}/lego/certificates/internal.crt /home/{{ main_username }}/lego/certificates/internal.key
 	import headers
 }
@@ -255,12 +255,6 @@ dav.{{ secret_personal_internal_url }} {
 # Dockhand
 docker.{{ secret_personal_internal_url }} {
 	reverse_proxy http://192.168.1.10:3500
-	tls /home/{{ main_username }}/lego/certificates/internal.crt /home/{{ main_username }}/lego/certificates/internal.key
-	import headers
-}
-# Diagrams.net
-draw.{{ secret_personal_internal_url }} {
-	reverse_proxy http://192.168.50.21:8080
 	tls /home/{{ main_username }}/lego/certificates/internal.crt /home/{{ main_username }}/lego/certificates/internal.key
 	import headers
 }
@@ -337,15 +331,27 @@ mass.{{ secret_personal_internal_url }} {
 	tls /home/{{ main_username }}/lego/certificates/internal.crt /home/{{ main_username }}/lego/certificates/internal.key
 	import headers
 }
-# MXRoute
-mxroute.{{ secret_personal_internal_url }} {
-	reverse_proxy http://192.168.50.21:5001
+# Mealie
+mealie.{{ secret_personal_internal_url }} {
+	reverse_proxy http://192.168.50.21:9925
 	tls /home/{{ main_username }}/lego/certificates/internal.crt /home/{{ main_username }}/lego/certificates/internal.key
 	import headers
 }
-# MXRoute-Bitwarden
+# EAG Web
+mxroute.{{ secret_personal_internal_url }} {
+	reverse_proxy http://192.168.50.21:6124
+	tls /home/{{ main_username }}/lego/certificates/internal.crt /home/{{ main_username }}/lego/certificates/internal.key
+	import headers
+}
+# EAG API (Bitwarden)
 mxbit.{{ secret_personal_internal_url }} {
-	reverse_proxy http://192.168.50.21:6123
+	# Bitwarden extensions send their own Origin, which EAG rejects; auth is by bearer token
+	reverse_proxy http://192.168.50.21:6123 {
+		header_up -Origin
+		# Keeps the web vault's generator working, as the old server allowed any origin
+		header_down Access-Control-Allow-Origin *
+		header_down Access-Control-Allow-Headers "Authorization, Content-Type, X-Requested-With"
+	}
 	tls /home/{{ main_username }}/lego/certificates/internal.crt /home/{{ main_username }}/lego/certificates/internal.key
 	import headers
 }
@@ -367,7 +373,7 @@ pdf.{{ secret_personal_internal_url }} {
 	tls /home/{{ main_username }}/lego/certificates/internal.crt /home/{{ main_username }}/lego/certificates/internal.key
 	import headers
 }
-# Pinepods
+# Antennapod
 podcasts.{{ secret_personal_internal_url }} {
 	reverse_proxy http://192.168.50.20:8040
 	tls /home/{{ main_username }}/lego/certificates/internal.crt /home/{{ main_username }}/lego/certificates/internal.key
@@ -449,6 +455,12 @@ termix.{{ secret_personal_internal_url }} {
 	tls /home/{{ main_username }}/lego/certificates/internal.crt /home/{{ main_username }}/lego/certificates/internal.key
 	import headers
 }
+# Tidarr
+tidarr.{{ secret_personal_internal_url }} {
+	reverse_proxy http://192.168.50.20:8484
+	tls /home/{{ main_username }}/lego/certificates/internal.crt /home/{{ main_username }}/lego/certificates/internal.key
+	import headers
+}
 # Dawarich
 track.{{ secret_personal_internal_url }} {
 	reverse_proxy http://192.168.50.23:3000
@@ -465,6 +477,14 @@ traffic.{{ secret_personal_internal_url }} {
 # TREK
 travel.{{ secret_personal_internal_url }} {
 	reverse_proxy http://192.168.50.21:3000
+	tls /home/{{ main_username }}/lego/certificates/internal.crt /home/{{ main_username }}/lego/certificates/internal.key
+	import headers
+}
+# TubeHaus
+tube.{{ secret_personal_internal_url }} {
+	reverse_proxy http://192.168.50.21:8796 {
+		flush_interval -1
+	}
 	tls /home/{{ main_username }}/lego/certificates/internal.crt /home/{{ main_username }}/lego/certificates/internal.key
 	import headers
 }
