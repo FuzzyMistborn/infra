@@ -1,0 +1,35 @@
+---
+services:
+  tubehaus-web:
+    image: ghcr.io/biolend83/tubehaus-web:2.2.0
+    container_name: tubehaus-web
+    ports:
+      - 8796:8080
+    environment:
+      - TUBEHAUS_AUTH=accounts
+    depends_on:
+      - tubehaus
+    networks:
+      - tubehaus-net
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+  tubehaus:
+    image: ghcr.io/biolend83/tubehaus:2.2.0
+    container_name: tubehaus
+    init: true
+    environment:
+      - HT_WARP=0
+      - TUBEHAUS_AUTH=accounts
+      - HT_PUBLIC_URL=https://tube.{{ secret_personal_internal_url }}
+      - HT_SUB_LANG=en
+    volumes:
+      - "{{ appdata_path }}/tubehaus:/data"
+    networks:
+      - tubehaus-net
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+networks:
+  tubehaus-net:
