@@ -41,11 +41,6 @@ cronjobs:
     user: root
     minute: 15
     hour: 0
-  - name: Invidious Reboot
-    job: docker container restart invidious invidious-companion > /dev/null 2>&1
-    user: "{{ main_username }}"
-    minute: 0
-    hour: "*/12"
   - name: Restart Crowdsec
     job: docker container restart crowdsec > /dev/null 2>&1
     user: "{{ main_username }}"

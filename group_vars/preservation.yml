@@ -37,12 +37,6 @@ cronjobs:
     minute: 45
     hour: 2
     day: 1
-  - name: PSQL Prune
-    job: /usr/local/bin/runitor -uuid {{ secret_hc_invidious_psql_prune }} -- /home/{{ main_username }}/scripts/postgres_cleanup.sh
-    user: "{{ main_username }}"
-    minute: 30
-    hour: 3
-    weekday: 5
 
 ### Autorestic Config
 autorestic_config_user: "{{ main_username }}"

@@ -7,16 +7,7 @@
     group: "{{ main_groupname }}"
   loop:
     - docker
-    - docker/diun
     - scripts
-
-#### DIUN
-- name: Copy DIUN Config Template
-  ansible.builtin.template:
-    src: diun_config.yml.j2
-    dest: /home/{{ main_username }}/docker/diun/config.yml
-    owner: "{{ main_username }}"
-    group: "{{ main_username }}"
 
 ### Microsoft fonts (mounted into Collabora)
 - name: Accept MS core fonts EULA

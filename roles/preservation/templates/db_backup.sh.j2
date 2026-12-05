@@ -17,11 +17,6 @@ echo Backing up ROMM DB
 today=$(date +"%Y_%m_%d")
 docker exec romm-db sh -c 'exec mariadb-dump --single-transaction -h localhost -u romm-user -p{{ secret_romm_db_pass }} romm' > /home/{{ main_username }}/db_backups/romm/rommDB_$today.sql || rc=1
 
-#### Invidious DB Backup
-echo Backing up Invidious DB
-today=$(date +"%Y_%m_%d")
-docker exec invidious-db sh -c 'pg_dumpall -U kemal' | zstd -q -f -T0 -o /home/{{ main_username }}/db_backups/invidious/invidiousDB_$today.sql.zst || rc=1
-
 #### Outline DB Backup
 echo Backing up Outline DB
 today=$(date +"%Y_%m_%d")

@@ -2,7 +2,7 @@
 set -o pipefail
 
 cd /home/{{ main_username }}
-docker compose up -d vaultwarden-db ha-db romm-db invidious-db booklore-db influx-db outline-db
+docker compose up -d vaultwarden-db ha-db romm-db booklore-db influx-db outline-db
 
 sleep 30s
 
@@ -20,11 +20,6 @@ echo Restoring ROMM DB
 cd /home/{{ main_username }}/db_backups/romm
 LAST_ROMM=$(ls -t | head -n 1)
 docker exec -i romm-db mariadb -u romm -p{{ secret_romm_db_pass }} romm < /home/{{ main_username }}/db_backups/romm/$LAST_ROMM
-
-echo Restoring Invidious DB
-cd /home/{{ main_username }}/db_backups/invidious
-LAST_INVIDIOUS=$(ls -t | head -n 1)
-zstd -dc /home/{{ main_username }}/db_backups/invidious/$LAST_INVIDIOUS | docker exec -i invidious-db psql -U kemal -d invidious
 
 echo Restoring Outline DB
 cd /home/{{ main_username }}/db_backups/outline
