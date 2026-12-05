@@ -1,0 +1,21 @@
+---
+services:
+  aurral:
+    image: ghcr.io/lklynet/aurral:3.2.0
+    container_name: aurral
+    restart: unless-stopped
+    ports:
+      - 3001:3001
+    environment:
+      - PUID=1000
+      - PGID=1000
+      # Same container path as Navidrome's /aurral mount so M3U playlists resolve
+      - LIBRARY_FOLDER=/aurral
+      - FILE_BROWSE_ROOTS=/music,/aurral
+    volumes:
+      - "{{ appdata_path }}/aurral/config:/config"
+      - /mnt/Media/Music/Aurral:/aurral
+      - /mnt/Media/Music/Navidrome:/music:ro
+      - "{{ appdata_path }}/tidarr/config/nzb_downloads:/downloads"
+    security_opt:
+      - no-new-privileges:true

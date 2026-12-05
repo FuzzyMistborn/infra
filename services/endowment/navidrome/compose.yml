@@ -5,7 +5,8 @@ services:
     container_name: navidrome
     volumes:
       - "{{ appdata_path }}/navidrome/data:/data"
-      - /mnt/Media/Music:/music:ro
+      - /mnt/Media/Music/Navidrome:/music:ro
+      - /mnt/Media/Music/Aurral:/aurral:ro
     ports:
       - 4533:4533
     environment:
