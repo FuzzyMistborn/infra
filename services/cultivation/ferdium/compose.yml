@@ -1,7 +1,7 @@
 ---
 services:
   ferdium-server:
-    image: ghcr.io/ferdium/ferdium-server:2.0.14
+    image: ghcr.io/ferdium/ferdium-server:2.0.15
     container_name: ferdium-server
     volumes:
       - "{{ appdata_path }}/ferdium/data:/data"
