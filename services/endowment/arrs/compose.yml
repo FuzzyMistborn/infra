@@ -131,7 +131,7 @@ services:
       - no-new-privileges:true
     restart: always
   tidarr:
-    image: cstaelen/tidarr:1.2.9
+    image: cstaelen/tidarr:1.2.10
     container_name: tidarr
     ports:
       - 8484:8484
