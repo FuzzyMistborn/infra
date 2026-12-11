@@ -1,7 +1,7 @@
 ---
 services:
   zwavejs:
-    image: ghcr.io/zwave-js/zwave-js-ui:11.27.3
+    image: ghcr.io/zwave-js/zwave-js-ui:11.28.0
     container_name: zwavejs
     devices:
       - /dev/zwave:/dev/zwave
