@@ -15,7 +15,7 @@ services:
       - no-new-privileges:true
     restart: unless-stopped
   tubehaus:
-    image: ghcr.io/biolend83/tubehaus:2.2.0
+    image: ghcr.io/biolend83/tubehaus:2.8.0
     container_name: tubehaus
     init: true
     environment:
