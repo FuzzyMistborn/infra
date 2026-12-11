@@ -1,7 +1,7 @@
 ---
 services:
   tubehaus-web:
-    image: ghcr.io/biolend83/tubehaus-web:2.2.0
+    image: ghcr.io/biolend83/tubehaus-web:2.8.0
     container_name: tubehaus-web
     ports:
       - 8796:8080
