@@ -1,7 +1,7 @@
 ---
 services:
   baikal:
-    image: ghcr.io/aalmenar/baikal:0.13.0-nginx
+    image: ghcr.io/aalmenar/baikal:0.13.1-nginx
     container_name: baikal
     ports:
       - 8070:80
