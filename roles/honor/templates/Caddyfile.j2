@@ -10,6 +10,8 @@
 	servers {
 		trusted_proxies static private_ranges
 	}
+    # Run abort ahead of handle/route so block_vps can't be bypassed
+    order abort first
     order authenticate before respond
     order authorize before basicauth
 
@@ -46,7 +48,12 @@
 	}
 }
 
-(headers) {
+# Refuse connections from Ambition over WireGuard
+(block_vps) {
+	@vps remote_ip 10.10.10.1
+	abort @vps
+}
+(base_headers) {
 	header {
 		Permissions-Policy interest-cohort=()
 		Strict-Transport-Security "max-age=31536000; includeSubdomains"
@@ -59,7 +66,17 @@
 		Permissions-Policy "geolocation=(self {{ secret_personal_url }} *.{{ secret_personal_url }}), microphone=()"
 	}
 }
+# Default for all sites: not reachable from Ambition
+(headers) {
+	import block_vps
+	import base_headers
+}
+# Only for sites that Ambition publishes
+(public_headers) {
+	import base_headers
+}
 (rss_headers) {
+	import block_vps
 	header {
 		Permissions-Policy interest-cohort=()
 		Strict-Transport-Security "max-age=31536000; includeSubdomains"
@@ -89,31 +106,31 @@ books.{{ secret_personal_url }} {
 	reverse_proxy http://192.168.50.20:13378
 	encode gzip zstd
 	tls /home/{{ main_username }}/lego/certificates/external.crt /home/{{ main_username }}/lego/certificates/external.key
-	import headers
+	import public_headers
 }
 # Bitwarden
 bitwarden.{{ secret_personal_url }} {
 	reverse_proxy http://192.168.50.21:6482
 	tls /home/{{ main_username }}/lego/certificates/external.crt /home/{{ main_username }}/lego/certificates/external.key
-	import headers
+	import public_headers
 }
 # OpenCloud
 files.{{ secret_personal_url }} {
 	reverse_proxy http://192.168.50.20:9200
 	tls /home/{{ main_username }}/lego/certificates/external.crt /home/{{ main_username }}/lego/certificates/external.key
-	import headers
+	import public_headers
 }
 # Ferdium
 ferdium.{{ secret_personal_url }} {
 	reverse_proxy http://192.168.50.21:3333
 	tls /home/{{ main_username }}/lego/certificates/external.crt /home/{{ main_username }}/lego/certificates/external.key
-	import headers
+	import public_headers
 }
 # Pocket-ID
 id.{{ secret_personal_url }} {
 	reverse_proxy http://192.168.50.10:1411
 	tls /home/{{ main_username }}/lego/certificates/external.crt /home/{{ main_username }}/lego/certificates/external.key
-	import headers
+	import public_headers
 }
 # Jellyfin
 media.{{ secret_personal_url }} {
@@ -123,19 +140,19 @@ media.{{ secret_personal_url }} {
 		X-Forwarded-Host {host}
 	}
 	tls /home/{{ main_username }}/lego/certificates/external.crt /home/{{ main_username }}/lego/certificates/external.key
-	import headers
+	import public_headers
 }
 # MCP
 mcp.{{ secret_personal_url }} {
 	reverse_proxy http://192.168.50.10:8086
 	tls /home/{{ main_username }}/lego/certificates/external.crt /home/{{ main_username }}/lego/certificates/external.key
-	import headers
+	import public_headers
 }
 # Navidrome
 music.{{ secret_personal_url }} {
 	reverse_proxy http://192.168.50.20:4533
 	tls /home/{{ main_username }}/lego/certificates/external.crt /home/{{ main_username }}/lego/certificates/external.key
-	import headers
+	import public_headers
 }
 # FreshRSS
 news.{{ secret_personal_url }} {
@@ -153,7 +170,7 @@ paperless.{{ secret_personal_url }} {
 photos.{{ secret_personal_url }} {
 	reverse_proxy http://192.168.50.25:2283
 	tls /home/{{ main_username }}/lego/certificates/external.crt /home/{{ main_username }}/lego/certificates/external.key
-	import headers
+	import public_headers
 }
 # Radarr
 radarr.{{ secret_personal_url }} {
@@ -161,11 +178,11 @@ radarr.{{ secret_personal_url }} {
 	tls /home/{{ main_username }}/lego/certificates/external.crt /home/{{ main_username }}/lego/certificates/external.key
 	import headers
 }
-# Booklore
+# Grimmory
 read.{{ secret_personal_url }} {
 	reverse_proxy http://192.168.50.20:6060
 	tls /home/{{ main_username }}/lego/certificates/external.crt /home/{{ main_username }}/lego/certificates/external.key
-	import headers
+	import public_headers
 }
 # RomM
 roms.{{ secret_personal_url }} {
@@ -178,7 +195,7 @@ roms.{{ secret_personal_url }} {
 smarthome.{{ secret_personal_url }} {
 	reverse_proxy http://192.168.30.5:8123
 	tls /home/{{ main_username }}/lego/certificates/external.crt /home/{{ main_username }}/lego/certificates/external.key
-	import headers
+	import public_headers
 }
 # Sonarr
 sonarr.{{ secret_personal_url }} {
@@ -227,6 +244,7 @@ beszel.{{ secret_personal_internal_url }} {
 }
 # YourDav
 calendar.{{ secret_personal_internal_url }} {
+	import block_vps
 	reverse_proxy http://192.168.50.20:3000
 	tls /home/{{ main_username }}/lego/certificates/internal.crt /home/{{ main_username }}/lego/certificates/internal.key
 }
@@ -244,11 +262,13 @@ change.{{ secret_personal_internal_url }} {
 }
 # Collabora
 collabora.{{ secret_personal_internal_url }} {
+	import block_vps
 	reverse_proxy http://192.168.50.21:9980
 	tls /home/{{ main_username }}/lego/certificates/internal.crt /home/{{ main_username }}/lego/certificates/internal.key
 }
 # Baikal
 dav.{{ secret_personal_internal_url }} {
+	import block_vps
 	reverse_proxy http://192.168.50.20:8070
 	tls /home/{{ main_username }}/lego/certificates/internal.crt /home/{{ main_username }}/lego/certificates/internal.key
 }

@@ -383,21 +383,6 @@ music.{{ secret_personal_url }} {
 	import max-geofilter
 }
 
-office.{{ secret_personal_url }} {
-	crowdsec
-	reverse_proxy https://10.10.10.10:443 {
-		transport http {
-			tls_server_name office.{{ secret_personal_url }}
-		}
-		header_up Host office.{{ secret_personal_url }}
-	}
-	encode gzip
-	tls /home/{{ main_username }}/lego/certificates/personal.crt /home/{{ main_username }}/lego/certificates/personal.key
-	import personal_headers
-	respond /loleaflet/dist/admin/* "The admin panel is disabled"
-	import max-geofilter
-}
-
 photos.{{ secret_personal_url }} {
 	crowdsec
 	reverse_proxy https://10.10.10.10:443 {
@@ -435,18 +420,4 @@ smarthome.{{ secret_personal_url }} {
 	tls /home/{{ main_username }}/lego/certificates/personal.crt /home/{{ main_username }}/lego/certificates/personal.key
 	import personal_headers
 	import geofilter
-}
-
-video.{{ secret_personal_url }} {
-	crowdsec
-	reverse_proxy https://10.10.10.10:443 {
-		transport http {
-			tls_server_name video.{{ secret_personal_url }}
-		}
-		header_up Host video.{{ secret_personal_url }}
-	}
-	tls /home/{{ main_username }}/lego/certificates/personal.crt /home/{{ main_username }}/lego/certificates/personal.key
-	import personal_headers
-	import max-geofilter
-	import pocket-id
 }
