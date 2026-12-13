@@ -48,23 +48,6 @@
         HostName {{ secret_ambition_ip }}
         IdentityFile ~/.ssh/ambition
 
-- name: Create update script
-  ansible.builtin.copy:
-    dest: /home/{{ main_username }}/update.sh
-    owner: "{{ main_username }}"
-    group: "{{ main_username }}"
-    mode: +x
-    content: |
-      #!/bin/bash
-      export PATH="/home/{{ main_username }}/.local/bin:$PATH"
-      export ANSIBLE_VAULT_PASSWORD_FILE="/home/{{ main_username }}/.ansible_vault_pass"
-      cd /home/{{ main_username }}/infra || exit 1
-      # Run both even if the first fails, and report either failure to runitor
-      status=0
-      ansible-playbook update.yml || status=1
-      ansible-playbook update.yml --tags "install" || status=1
-      exit "$status"
-
 - name: Set BW CLI version
   ansible.builtin.shell: "bw --version"
   changed_when: false

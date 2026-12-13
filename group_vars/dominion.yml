@@ -24,7 +24,7 @@ pull_backup: false
 ### Cronjobs
 cronjobs:
   - name: Ansible Update
-    job: /usr/local/bin/runitor -uuid {{ secret_hc_ansible_update }} -- /home/{{ main_username }}/update.sh
+    job: /usr/local/bin/runitor -uuid {{ secret_hc_ansible_update }} -- /home/{{ main_username }}/infra/scripts/update.sh
     user: "{{ main_username }}"
     minute: 0
     hour: 20
