@@ -35,11 +35,12 @@
       "versioning": "regex:^(?<major>\\d{4})\\.(?<minor>\\d{2})\\.(?<patch>\\d{2})-[a-f0-9]+$"
     },
     {
-      "description": "Auto-merge non-major updates. The 3 day wait only applies where a release date is known (Docker Hub, not ghcr.io)",
+      "description": "Auto-merge non-major updates. The 2 day wait only applies where a release date is known (Docker Hub, not ghcr.io)",
       "matchUpdateTypes": ["minor", "patch", "digest"],
       "automerge": true,
-      "minimumReleaseAge": "3 days",
-      "minimumReleaseAgeBehaviour": "timestamp-optional"
+      "minimumReleaseAge": "2 days",
+      "minimumReleaseAgeBehaviour": "timestamp-optional",
+      "internalChecksFilter": "none"
     },
     {
       "description": "Review these by hand: databases, logins, passwords, DNS and Immich",
