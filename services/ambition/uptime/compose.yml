@@ -13,5 +13,23 @@ services:
       - no-new-privileges:true
     restart: unless-stopped
 
+  autokuma:
+    image: ghcr.io/bigboot/autokuma:2.0.0
+    container_name: autokuma
+    environment:
+      AUTOKUMA__KUMA__URL: http://uptime:3001
+      AUTOKUMA__KUMA__USERNAME: "{{ secret_kuma_username }}"
+      AUTOKUMA__KUMA__PASSWORD: "{{ secret_kuma_password | replace('$', '$$') }}"
+      AUTOKUMA__STATIC_MONITORS: /monitors
+      AUTOKUMA__DOCKER__ENABLED: "false"
+    volumes:
+      - "{{ appdata_path }}/autokuma/data:/data"
+      - "{{ appdata_path }}/autokuma/monitors:/monitors:ro"
+    networks:
+      - uptime-net
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
 networks:
   uptime-net:

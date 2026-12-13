@@ -27,3 +27,4 @@
       ansible.builtin.command: "docker image prune -af"
   roles:
     - role: docker-compose-generator
+    - role: autokuma

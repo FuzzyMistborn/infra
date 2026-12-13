@@ -114,6 +114,7 @@
     - role: install/lnxlink
     - role: install/docker_patch
     - role: docker-compose-generator
+    - role: autokuma
     - role: install/chezmoi
     - role: install/snapraid
 
@@ -410,6 +411,7 @@
     - role: install/runitor
     - role: install/docker_patch
     - role: docker-compose-generator
+    - role: autokuma
     - role: ambition
     - role: caddy_ansible.caddy_ansible
     - role: install/crowdsec_bouncer

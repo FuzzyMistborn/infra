@@ -135,6 +135,7 @@
 
   roles:
     - role: docker-compose-generator
+    - role: autokuma
 
   tasks:
     - name: Check connectivity

@@ -1,0 +1,10 @@
+---
+# Regenerate AutoKuma monitors on their own, without a Docker run
+- name: Generate AutoKuma monitors
+  hosts: adonalsium:ambition
+  become: true
+  gather_facts: false
+  vars_files:
+    - "vars/vault.yaml"
+  roles:
+    - role: autokuma

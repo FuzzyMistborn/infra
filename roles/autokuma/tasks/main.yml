@@ -1,0 +1,84 @@
+---
+# Builds AutoKuma monitor files from the hostnames in a Caddyfile template.
+# Does nothing on hosts that are not listed in autokuma_instances.
+- name: Generate AutoKuma monitors
+  when: group_names | intersect(autokuma_instances.keys() | list) | length > 0
+  vars:
+    autokuma_instance: "{{ autokuma_instances[group_names | intersect(autokuma_instances.keys() | list) | first] }}"
+    autokuma_caddyfile: "{{ role_path | dirname }}/{{ autokuma_instance.caddyfile }}/templates/Caddyfile.j2"
+  block:
+    # Maps each inventory IP to its host name, e.g. 192.168.50.25 to Virtuosity
+    - name: Get host names from the inventory
+      ansible.builtin.set_fact:
+        autokuma_host_names: >-
+          {{ dict(autokuma_members | map(attribute='1')
+                  | zip(autokuma_members | map(attribute='0.key') | map('capitalize')))
+             | combine(autokuma_instance.host_names) }}
+      vars:
+        autokuma_members: >-
+          {{ groups | dict2items | rejectattr('key', 'in', autokuma_meta_groups) | subelements('value') }}
+
+    # Each entry is [comment above the site block, hostname, block body]
+    - name: Get sites from the Caddyfile
+      ansible.builtin.set_fact:
+        autokuma_sites: >-
+          {{ lookup('ansible.builtin.template', autokuma_caddyfile)
+             | regex_findall('(?m)^(?:# ([^\n]+)\n)?([a-z0-9_-]+(?:\.[a-z0-9_-]+)+) \{\n((?:(?:[ \t][^\n]*)?\n)*)\}')
+             | selectattr('1', 'match', '(' ~ autokuma_instance.only | join('|') ~ ')\.' if autokuma_instance.only else '.')
+             | rejectattr('1', 'in', autokuma_instance.skip)
+             | rejectattr('0', 'in', autokuma_excluded) | list }}
+
+    # Sites behind a known host join its group and only the group notifies.
+    # The host is part of the ID, so a regrouped monitor is recreated without old notifications.
+    - name: Build monitor definitions
+      ansible.builtin.set_fact:
+        autokuma_monitors: >-
+          {{ autokuma_monitors | default({})
+             | combine({(('via-' ~ autokuma_group_id ~ '-') if autokuma_host else '') ~ item.1 | replace('.', '-'):
+                        {'type': 'http', 'name': item.0 | trim | default(item.1, true), 'url': 'https://' ~ item.1,
+                         'interval': 60, 'max_retries': 3}
+                        | combine({'parent_name': 'group-' ~ autokuma_group_id} if autokuma_host
+                                  else {'notification_id_list': autokuma_notifications})})
+             | combine({'group-' ~ autokuma_group_id:
+                        {'type': 'group', 'name': autokuma_host, 'interval': 60, 'max_retries': 1,
+                         'notification_id_list': autokuma_notifications}} if autokuma_host else {}) }}
+      vars:
+        autokuma_upstream: "{{ item.2 | regex_search('reverse_proxy (?:h2c://|https?://)?([0-9]+(?:[.][0-9]+){3})', '\\1') }}"
+        autokuma_host: >-
+          {{ '' if item.0 | trim in autokuma_ungrouped
+             else autokuma_host_names.get(autokuma_upstream | default([''], true) | first, '') }}
+        autokuma_group_id: "{{ autokuma_host | lower }}"
+        autokuma_notifications: "{{ dict(autokuma_instance.notification_ids | map('string') | product([true])) }}"
+      loop: "{{ autokuma_sites }}"
+      loop_control:
+        label: "{{ item.1 }}"
+
+    - name: Create monitor directory
+      ansible.builtin.file:
+        path: "{{ autokuma_monitor_dir }}"
+        state: directory
+        mode: "0755"
+
+    - name: Write monitor files
+      ansible.builtin.copy:
+        dest: "{{ autokuma_monitor_dir }}/{{ item.key }}.json"
+        content: "{{ item.value | to_nice_json }}"
+        mode: "0644"
+      loop: "{{ autokuma_monitors | default({}) | dict2items }}"
+      loop_control:
+        label: "{{ item.key }}"
+
+    - name: Find existing monitor files
+      ansible.builtin.find:
+        paths: "{{ autokuma_monitor_dir }}"
+        patterns: "*.json"
+      register: autokuma_existing
+
+    - name: Remove monitors no longer in the Caddyfile
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: absent
+      loop: >-
+        {{ autokuma_existing.files | default([]) | map(attribute='path')
+           | difference(autokuma_monitors | default({}) | list
+                        | map('regex_replace', '^(.*)$', autokuma_monitor_dir ~ '/\1.json')) }}

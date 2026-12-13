@@ -1,0 +1,31 @@
+---
+autokuma_monitor_dir: "{{ appdata_path }}/autokuma/monitors"
+# Inventory groups that don't name a single host
+autokuma_meta_groups: [all, ungrouped, docker, lxc, vms, ubuntu, shards]
+# Monitor names that are not monitored at all, on any instance
+autokuma_excluded: [MCP]
+# Monitor names that stay out of the host groups and send their own alerts
+autokuma_ungrouped: [HomeAssistant, Jellyfin]
+autokuma_instances:
+  adonalsium:
+    caddyfile: honor
+    # Extra names for backend IPs, on top of the ones from the inventory
+    host_names: {}
+    # IDs of the Uptime Kuma notifications to attach to every monitor
+    notification_ids: [1]
+    # "only" limits monitors to those subdomains, empty means all
+    only: []
+    skip: []
+  ambition:
+    caddyfile: ambition
+    host_names:
+      10.10.10.10: Home
+    notification_ids: [2]
+    only: []
+    skip:
+      # Redirects to the blog
+      - fuzzymistborn.com
+      - www.fuzzymistborn.com
+      # Woodpecker agent (h2c) endpoints
+      - giteaagent.ci.fuzzymistborn.com
+      - githubagent.ci.fuzzymistborn.com
