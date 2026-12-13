@@ -1,0 +1,21 @@
+---
+services:
+  nodered-mcp:
+    image: ghcr.io/fgjcarlos/nodered-mcp:0.10.0
+    container_name: nodered-mcp
+    ports:
+      - 8090:8090
+    environment:
+      - NODERED_URL=http://192.168.30.5:1880
+      - MCP_HTTP_TOKEN={{ secret_nodered_mcp_token }}
+      - MCP_READ_ONLY=false
+    volumes:
+      - "{{ appdata_path }}/nodered-mcp:/var/lib/nodered-mcp/backups"
+    networks:
+      - nodered-mcp-net
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+networks:
+  nodered-mcp-net:

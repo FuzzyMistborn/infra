@@ -1,0 +1,10 @@
+{
+  "name": "Recently Added",
+  "comment": "Albums added in the last 30 days",
+  "all": [
+    { "inTheLast": { "dateadded": 30 } }
+  ],
+  "sort": "random",
+  "limit": 75,
+  "refreshDelay": "1d"
+}

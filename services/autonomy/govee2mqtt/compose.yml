@@ -1,7 +1,7 @@
 ---
 services:
   govee2mqtt:
-    image: ghcr.io/wez/govee2mqtt:2026.03.25-ab9deb66
+    image: ghcr.io/fleshinachair/govee2mqtt-revived:2026.12.10.1336
     container_name: govee2mqtt
     network_mode: host
     volumes:
@@ -9,6 +9,7 @@ services:
     environment:
       - TZ={{ ntp_timezone }}
       - RUST_LOG_STYLE=always
+      - XDG_CACHE_HOME=/data
       #      - GOVEE_EMAIL={{ secret_govee_user }}
       #      - GOVEE_PASSWORD={{ secret_govee_pass }}
       - GOVEE_API_KEY={{ secret_govee_api }}
@@ -16,6 +17,14 @@ services:
       - GOVEE_MQTT_PORT=1883
       - GOVEE_MQTT_USER=homeassistant
       - GOVEE_MQTT_PASSWORD={{ secret_mqtt_pass }}
+    entrypoint: ["/app/govee"]
+    command:
+      - serve
+      - --govee-iot-key=/data/iot.key
+      - --govee-iot-cert=/data/iot.cert
+      - --amazon-root-ca=/app/AmazonRootCA1.pem
+    working_dir: /app
+    user: "1000:1000"
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped

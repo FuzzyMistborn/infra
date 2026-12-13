@@ -1,0 +1,11 @@
+{
+  "name": "Classical",
+  "comment": "30 random classical and soundtrack tracks, refreshed daily",
+  "any": [
+    { "contains": { "genre": "classical" } },
+    { "contains": { "genre": "soundtrack" } }
+  ],
+  "sort": "random",
+  "limit": 30,
+  "refreshDelay": "1d"
+}

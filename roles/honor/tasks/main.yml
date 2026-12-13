@@ -15,6 +15,27 @@
     - docker
     - caddy
 
+# nodered-mcp runs as the distroless nonroot user
+- name: Create nodered-mcp backup directory
+  ansible.builtin.file:
+    path: "{{ appdata_path }}/nodered-mcp"
+    state: directory
+    owner: "65532"
+    group: "65532"
+    mode: "0750"
+
+# pocket-id runs as 1000:1000; v3 downloads its upgrade tool into the cache dir
+- name: Create pocket-id directories
+  ansible.builtin.file:
+    path: "{{ appdata_path }}/pocketid/{{ item }}"
+    state: directory
+    owner: "1000"
+    group: "1000"
+    mode: "0750"
+  loop:
+    - data
+    - cache
+
 - name: Copy scripts
   ansible.builtin.template:
     src: "{{ item.src }}"
