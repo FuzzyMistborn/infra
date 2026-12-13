@@ -119,17 +119,14 @@
     - name: Confirm before proceeding
       ansible.builtin.pause:
         prompt: "Press ENTER to proceed with updates, or Ctrl+C to abort"
-      when: update_plan is defined and update_plan | length > 0
-
-    - name: Save update plan to temp file
-      ansible.builtin.copy:
-        content: "{{ update_plan | to_nice_json }}"
-        dest: /tmp/ansible_docker_update_plan.json
-      when: update_plan is defined and update_plan | length > 0
+      when:
+        - update_plan is defined and update_plan | length > 0
+        - not (auto_approve | default(false) | bool)
 
 - name: Set Docker Vars/Run Updates
   # end_play only ends the first play, so skip this one when there is no plan
-  hosts: "{{ 'docker' if hostvars['localhost'].update_plan | default([]) | length > 0 else 'none' }}"
+  # Only hosts with something to update, so an unrelated offline host does not matter
+  hosts: "{{ hostvars['localhost'].update_plan | default([]) | map(attribute='host') | join(':') or 'none' }}"
   become: true
   vars_files:
     - "vars/vault.yaml"
@@ -146,21 +143,6 @@
       ignore_errors: true
       ignore_unreachable: true
 
-    - name: Load update plan
-      delegate_to: localhost
-      become: false
-      ansible.builtin.slurp:
-        path: /tmp/ansible_docker_update_plan.json
-      register: update_plan_file
-      run_once: true # noqa: run-once[task] - default linear strategy, not free
-      when: connectivity_check is succeeded
-
-    - name: Parse update plan
-      ansible.builtin.set_fact:
-        update_plan: "{{ update_plan_file.content | b64decode | from_json }}"
-      run_once: true # noqa: run-once[task] - default linear strategy, not free
-      when: connectivity_check is succeeded
-
     - name: Get actual hostname from inventory
       ansible.builtin.set_fact:
         actual_hostname: "{{ group_names | reject('search', 'children') | reject('in', ['docker', 'lxc', 'vms', 'ubuntu', 'fedora', 'shards']) | first }}"
@@ -168,7 +150,7 @@
 
     - name: Find containers for this host
       ansible.builtin.set_fact:
-        my_containers: "{{ (update_plan | selectattr('host', 'equalto', actual_hostname) | first).containers | default('') }}"
+        my_containers: "{{ (hostvars['localhost'].update_plan | selectattr('host', 'equalto', actual_hostname) | first).containers | default('') }}"
       when: connectivity_check is succeeded
 
     - name: Show what will be updated on this host
@@ -277,7 +259,11 @@
           - "═══════════════════════════════════════════════════════════"
       when: update_summary is not defined or update_summary | length == 0
 
-    - name: Cleanup temp file
-      ansible.builtin.file:
-        path: /tmp/ansible_docker_update_plan.json
-        state: absent
+    - name: Fail if any planned host was not updated
+      vars:
+        planned_hosts: "{{ update_plan | default([]) | map(attribute='host') | list }}"
+        updated_hosts: "{{ all_results | default([]) | selectattr('status', 'equalto', 'success') | map(attribute='host') | list }}"
+      ansible.builtin.assert:
+        that: planned_hosts | difference(updated_hosts) | length == 0
+        fail_msg: "Not updated: {{ planned_hosts | difference(updated_hosts) | join(', ') }}"
+        quiet: true

@@ -48,16 +48,6 @@
         HostName {{ secret_ambition_ip }}
         IdentityFile ~/.ssh/ambition
 
-- name: Copy update template script
-  ansible.builtin.template:
-    src: "{{ item.src }}"
-    dest: /home/{{ main_username }}/{{ item.dest }}
-    owner: "{{ main_username }}"
-    group: "{{ main_username }}"
-    mode: +x
-  loop:
-    - { src: "update.sh.j2", dest: "update.sh" }
-
 - name: Create update script
   ansible.builtin.copy:
     dest: /home/{{ main_username }}/update.sh
@@ -66,9 +56,14 @@
     mode: +x
     content: |
       #!/bin/bash
-      cd /home/{{ main_username }}/infra
-      /usr/local/bin/ansible-playbook update.yml
-      /usr/local/bin/ansible-playbook update.yml --tags "install"
+      export PATH="/home/{{ main_username }}/.local/bin:$PATH"
+      export ANSIBLE_VAULT_PASSWORD_FILE="/home/{{ main_username }}/.ansible_vault_pass"
+      cd /home/{{ main_username }}/infra || exit 1
+      # Run both even if the first fails, and report either failure to runitor
+      status=0
+      ansible-playbook update.yml || status=1
+      ansible-playbook update.yml --tags "install" || status=1
+      exit "$status"
 
 - name: Set BW CLI version
   ansible.builtin.shell: "bw --version"

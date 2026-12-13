@@ -29,3 +29,8 @@ cronjobs:
     minute: 0
     hour: 20
     weekday: 2
+  - name: Auto deploy container updates
+    job: /usr/local/bin/runitor -uuid {{ secret_hc_auto_deploy }} -- /home/{{ main_username }}/infra-deploy/scripts/auto-deploy.sh
+    user: "{{ main_username }}"
+    minute: 0
+    hour: 4
