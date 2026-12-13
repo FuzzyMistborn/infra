@@ -13,7 +13,7 @@ services:
       - DISABLE_LOCAL_API=true
       - AGENT_USERNAME={{ hostname }}
       - AGENT_PASSWORD={{ secret_crowdsec_autonomy_pw }}
-      - LOCAL_API_URL=http://{{ secret_ambition_ip }}:8080
+      - LOCAL_API_URL=http://10.10.10.1:8080
     networks:
       - crowdsec-net
     security_opt:

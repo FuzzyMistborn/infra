@@ -11,7 +11,8 @@ services:
       - /var/log/auth.log:/var/log/ssh/auth.log:ro
       - "{{ appdata_path }}/crowdsec/db:/var/lib/crowdsec/data/"
     ports:
-      - 8080:8080
+      - 127.0.0.1:8080:8080
+      - 10.10.10.1:8080:8080
     environment:
       - COLLECTIONS=crowdsecurity/caddy crowdsecurity/http-cve crowdsecurity/whitelist-good-actors LePresidente/gitea timokoessler/uptime-kuma
         crowdsecurity/sshd
