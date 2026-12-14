@@ -1,13 +1,11 @@
 ---
 services:
   bambuddy:
-    image: ghcr.io/maziggy/bambuddy:0.2.4.3
+    image: ghcr.io/maziggy/bambuddy:1.4.0
     container_name: bambuddy
     volumes:
       - "{{ appdata_path }}/bambuddy/data:/app/data"
       - "{{ appdata_path }}/bambuddy/logs:/app/logs"
-    ports:
-      - 9500:9000
     environment:
       - TZ={{ ntp_timezone }}
       - PUID={{ main_uid }}
@@ -19,6 +17,7 @@ services:
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
+    stop_grace_period: 30s
 
   mobileraker-companion:
     image: ghcr.io/clon1998/mobileraker_companion:latest

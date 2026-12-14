@@ -20,7 +20,7 @@
     },
     {
       "matchPackageNames": ["ghcr.io/lukegus/termix"],
-      "versioning": "regex:^release-(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$"
+      "versioning": "regex:^(?:release-)?(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$"
     },
     {
       "matchPackageNames": ["ghcr.io/linuxserver/jellyfin"],
@@ -35,6 +35,18 @@
       "versioning": "regex:^(?<major>\\d{4})\\.(?<minor>\\d{2})\\.(?<patch>\\d{2})-[a-f0-9]+$"
     },
     {
+      "matchPackageNames": ["ghcr.io/maziggy/bambuddy"],
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)(\\.(?<build>\\d+))?$"
+    },
+    {
+      "matchPackageNames": ["postgis/postgis"],
+      "versioning": "regex:^(?<major>\\d+)-(?<minor>\\d+)\\.(?<patch>\\d+)-alpine$"
+    },
+    {
+      "matchPackageNames": ["ghcr.io/karakeep-app/karakeep-chrome"],
+      "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)\\.(?<build>\\d+)-r(?<revision>\\d+)$"
+    },
+    {
       "description": "Auto-merge non-major updates. The 2 day wait only applies where a release date is known (Docker Hub, not ghcr.io)",
       "matchUpdateTypes": ["minor", "patch", "digest"],
       "automerge": true,
@@ -44,7 +56,7 @@
     },
     {
       "description": "Review these by hand: databases, logins, passwords, DNS and Immich",
-      "matchPackageNames": ["/postgres/", "/pgautoupgrade/", "/mariadb/", "/immich/", "/pocket-id/", "/vaultwarden/", "/adguardhome$/"],
+      "matchPackageNames": ["/postgres/", "/pgautoupgrade/", "/mariadb/", "/immich/", "/pocket-id/", "/vaultwarden/", "/adguardhome$/", "/postgis/", "/termix/"],
       "automerge": false
     }
   ]

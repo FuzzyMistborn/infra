@@ -1,7 +1,7 @@
 ---
 services:
   termix:
-    image: ghcr.io/lukegus/termix:release-2.9.2
+    image: ghcr.io/lukegus/termix:26.12.1
     container_name: termix
     restart: unless-stopped
     ports:
