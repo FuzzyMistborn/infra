@@ -60,7 +60,7 @@
     },
     {
       "description": "Review these by hand: databases, logins, passwords, DNS and Immich",
-      "matchPackageNames": ["/postgres/", "/pgautoupgrade/", "/mariadb/", "/immich/", "/pocket-id/", "/vaultwarden/", "/adguardhome$/", "/postgis/", "/termix/", "/pgvector/", "/silo-server/"],
+      "matchPackageNames": ["/postgres/", "/pgautoupgrade/", "postgis/", "/mariadb/", "/immich/", "/pocket-id/", "/vaultwarden/", "/adguardhome$/", "/postgis/", "/termix/", "/pgvector/", "/silo-server/"],
       "automerge": false
     }
   ]
