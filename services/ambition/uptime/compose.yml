@@ -9,6 +9,7 @@ services:
       - 127.0.0.1:3001:3001
     networks:
       - uptime-net
+      - pairdrop-net
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped
@@ -33,3 +34,4 @@ services:
 
 networks:
   uptime-net:
+  pairdrop-net:

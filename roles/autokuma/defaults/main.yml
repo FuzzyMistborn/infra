@@ -3,7 +3,14 @@ autokuma_monitor_dir: "{{ appdata_path }}/autokuma/monitors"
 # Inventory groups that don't name a single host
 autokuma_meta_groups: [all, ungrouped, docker, lxc, vms, ubuntu, shards]
 # Monitor names that are not monitored at all, on any instance
-autokuma_excluded: [MCP]
+# "Uptime" and "Uptime Kuma" are Kuma itself, which can't report its own outage
+autokuma_excluded: [MCP, Uptime, Uptime Kuma]
+# Check these URLs instead of the site's address, by monitor name
+autokuma_url_overrides:
+  # Skips the Pocket-ID login and tests the app and its database
+  Healthchecks: https://hc.fuzzymistborn.com/api/v3/status/
+  # Straight to the container, as the site is behind Pocket-ID
+  PairDrop: http://pairdrop:3000
 # Monitor names that stay out of the host groups and send their own alerts
 autokuma_ungrouped: [HomeAssistant, Jellyfin]
 autokuma_instances:

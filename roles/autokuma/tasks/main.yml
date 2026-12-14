@@ -35,7 +35,8 @@
         autokuma_monitors: >-
           {{ autokuma_monitors | default({})
              | combine({(('via-' ~ autokuma_group_id ~ '-') if autokuma_host else '') ~ item.1 | replace('.', '-'):
-                        {'type': 'http', 'name': item.0 | trim | default(item.1, true), 'url': 'https://' ~ item.1,
+                        {'type': 'http', 'name': item.0 | trim | default(item.1, true),
+                         'url': autokuma_url_overrides.get(item.0 | trim, 'https://' ~ item.1),
                          'interval': 60, 'max_retries': 3}
                         | combine({'parent_name': 'group-' ~ autokuma_group_id} if autokuma_host
                                   else {'notification_id_list': autokuma_notifications})})
