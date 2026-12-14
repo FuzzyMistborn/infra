@@ -27,4 +27,7 @@
       ansible.builtin.command: "docker image prune -af"
   roles:
     - role: docker-compose-generator
-    - role: autokuma
+
+# Monitors live on the AutoKuma hosts, so refresh them whichever host was updated
+- name: Refresh AutoKuma monitors
+  ansible.builtin.import_playbook: autokuma.yml

@@ -229,6 +229,12 @@ aurral.{{ secret_personal_internal_url }} {
 	tls /home/{{ main_username }}/lego/certificates/internal.crt /home/{{ main_username }}/lego/certificates/internal.key
 	import headers
 }
+# Bambuddy
+bambuddy.{{ secret_personal_internal_url }} {
+	reverse_proxy http://192.168.30.5:8000
+	tls /home/{{ main_username }}/lego/certificates/internal.crt /home/{{ main_username }}/lego/certificates/internal.key
+	import headers
+}
 # Beszel
 beszel.{{ secret_personal_internal_url }} {
 	request_body {
@@ -454,6 +460,18 @@ snapmaker.{{ secret_personal_internal_url }} {
 # Snapraid
 snapraid.{{ secret_personal_internal_url }} {
 	reverse_proxy http://192.168.1.10:7627
+	tls /home/{{ main_username }}/lego/certificates/internal.crt /home/{{ main_username }}/lego/certificates/internal.key
+	import headers
+}
+# FilaMan
+filaman.{{ secret_personal_internal_url }} {
+	reverse_proxy http://192.168.50.21:7913
+	tls /home/{{ main_username }}/lego/certificates/internal.crt /home/{{ main_username }}/lego/certificates/internal.key
+	import headers
+}
+# Silo
+silo.{{ secret_personal_internal_url }} {
+	reverse_proxy http://192.168.50.24:8010
 	tls /home/{{ main_username }}/lego/certificates/internal.crt /home/{{ main_username }}/lego/certificates/internal.key
 	import headers
 }

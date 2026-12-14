@@ -1,0 +1,26 @@
+---
+services:
+  filaman:
+    image: ghcr.io/fire-devils/filaman-system:v3.11.1
+    container_name: filaman
+    ports:
+      - "7913:8000"
+    volumes:
+      - "{{ appdata_path }}/filaman/data:/app/data"
+    restart: unless-stopped
+    environment:
+      - TZ={{ ntp_timezone }}
+      - SECRET_KEY={{ secret_filaman_secret_key }}
+      - CSRF_SECRET_KEY={{ secret_filaman_csrf_key }}
+      - OIDC_ENC_KEY={{ secret_filaman_oidc_enc_key }}
+      - ADMIN_EMAIL={{ secret_email }}
+      - ADMIN_PASSWORD={{ secret_filaman_admin_password }}
+      - PUBLIC_URL=https://filaman.{{ secret_personal_internal_url }}
+      - WEB_CONCURRENCY=2
+    networks:
+      - filaman-net
+    security_opt:
+      - no-new-privileges:true
+
+networks:
+  filaman-net:
