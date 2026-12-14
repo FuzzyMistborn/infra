@@ -47,6 +47,10 @@
       "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)\\.(?<build>\\d+)-r(?<revision>\\d+)$"
     },
     {
+      "matchPackageNames": ["ghcr.io/silo-server/silo-server"],
+      "versioning": "regex:^build-(?<major>\\d+)$"
+    },
+    {
       "description": "Auto-merge non-major updates. The 2 day wait only applies where a release date is known (Docker Hub, not ghcr.io)",
       "matchUpdateTypes": ["minor", "patch", "digest"],
       "automerge": true,
@@ -56,7 +60,7 @@
     },
     {
       "description": "Review these by hand: databases, logins, passwords, DNS and Immich",
-      "matchPackageNames": ["/postgres/", "/pgautoupgrade/", "/mariadb/", "/immich/", "/pocket-id/", "/vaultwarden/", "/adguardhome$/", "/postgis/", "/termix/"],
+      "matchPackageNames": ["/postgres/", "/pgautoupgrade/", "/mariadb/", "/immich/", "/pocket-id/", "/vaultwarden/", "/adguardhome$/", "/postgis/", "/termix/", "/pgvector/", "/silo-server/"],
       "automerge": false
     }
   ]

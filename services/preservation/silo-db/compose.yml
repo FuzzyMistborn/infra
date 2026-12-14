@@ -1,0 +1,25 @@
+---
+services:
+  silo-db:
+    image: pgvector/pgvector:1.0.0-pg18-trixie
+    container_name: silo-db
+    volumes:
+      - "{{ appdata_path }}/silo-db/data:/var/lib/postgresql"
+    ports:
+      - 5438:5432
+    environment:
+      - POSTGRES_DB=silo
+      - POSTGRES_USER=silo
+      - POSTGRES_PASSWORD={{ secret_silo_db_pass }}
+    command: ["postgres", "-c", "shared_preload_libraries=pg_stat_statements"]
+    networks:
+      - silo-db-net
+    shm_size: 1gb
+    mem_limit: 2G
+    memswap_limit: 2G
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+networks:
+  silo-db-net:

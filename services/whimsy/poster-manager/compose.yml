@@ -13,10 +13,10 @@ services:
       - PUID=1001
       - PGID=1001
       - JELLYFIN_URL=http://192.168.50.24:8096
-      - JELLYFIN_API_KEY=2ac28669a6754f32aafd8d499a6dab86
-      - TPDB_EMAIL=geoff@weyl.me
-      - TPDB_PASSWORD=ofyY5qFbeAt58eOiZzF^
-      - SECRET_KEY=f29d78cce161db4a330462cbe68994dc0523544cdb40771ece7a0d678ceb4391
+      - JELLYFIN_API_KEY={{ secret_poster_manager_jf_key }}
+      - TPDB_EMAIL={{ secret_new_email }}
+      - TPDB_PASSWORD={{ secret_tpdb_pw }}
+      - SECRET_KEY={{ secret_poster_manager_key }}
     security_opt:
       - no-new-privileges:true
     restart: unless-stopped

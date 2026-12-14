@@ -27,6 +27,11 @@ echo Backing up Booklore DB
 today=$(date +"%Y_%m_%d")
 docker exec booklore-db sh -c 'exec mariadb-dump --single-transaction --skip-ssl -h localhost -u booklore -p{{ secret_booklore_db_pass }} booklore' > /home/{{ main_username }}/db_backups/booklore/bookloreDB_$today.sql || rc=1
 
+#### Silo DB Backup
+echo Backing up Silo DB
+today=$(date +"%Y_%m_%d")
+docker exec silo-db sh -c 'pg_dumpall -U silo' | zstd -q -f -T0 -o /home/{{ main_username }}/db_backups/silo/siloDB_$today.sql.zst || rc=1
+
 #### InfluxDB Backup
 echo Backing up InfluxDB
 docker exec influx-db sh -c 'influx backup \

@@ -11,6 +11,7 @@
     - docker/hass_db
     - docker/influx_db
     - db_backups
+    - db_backups/silo
     - scripts
 
 - name: Copy db backup script template

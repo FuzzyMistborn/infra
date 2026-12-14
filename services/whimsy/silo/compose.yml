@@ -1,0 +1,56 @@
+---
+services:
+  silo:
+    image: ghcr.io/silo-server/silo-server:build-3502
+    container_name: silo
+    devices:
+      - /dev/dri/renderD128:/dev/dri/renderD128
+    volumes:
+      # Plugins, artwork and compat all live under /config/silo
+      - "{{ appdata_path }}/silo/config:/config"
+      - "{{ appdata_path }}/silo/catalog-seeds:/catalog-seeds:ro"
+      - /mnt/scratch/silo/transcode:/tmp/silo-transcode
+      - /mnt/scratch/silo/download-artifacts:/tmp/silo-download-artifacts
+      - /mnt/Media:/mnt/Media:ro
+      - /proc/meminfo:/host/proc/meminfo:ro
+      - /proc/stat:/host/proc/stat:ro
+      - /proc/loadavg:/host/proc/loadavg:ro
+    ports:
+      - 8010:8080
+    environment:
+      - MODE=integrated
+      - PUID=1001
+      - PGID=1001
+      - TZ={{ ntp_timezone }}
+      - SECRET_KEY={{ secret_silo_secret_key }}
+      - DATABASE_URL=postgres://silo:{{ secret_silo_db_pass }}@192.168.50.22:5438/silo?sslmode=disable
+      - REDIS_URL=redis://silo-redis:6379
+      - SILO_PLUGIN_CACHE_DIR=/var/lib/silo/plugins
+      - SILO_SEARCH_PROVIDER=postgres
+      # The DB is backed up by db_backup.sh on Preservation
+      - SILO_BACKUP_ENABLED=false
+      # Tunes the database on Preservation, so give it that container's budget
+      # rather than letting it size from Whimsy's memory
+      - POSTGRES_TUNE=auto
+      - POSTGRES_TUNE_MEMORY=2GB
+    depends_on:
+      - silo-redis
+    stop_grace_period: 2m
+    networks:
+      - silo-net
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+  silo-redis:
+    image: redis:8.12.2-alpine
+    container_name: silo-redis
+    volumes:
+      - "{{ appdata_path }}/silo-redis:/data"
+    networks:
+      - silo-net
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+networks:
+  silo-net:
