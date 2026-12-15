@@ -1,7 +1,7 @@
 ---
 services:
   filaman:
-    image: ghcr.io/fire-devils/filaman-system:v3.11.1
+    image: ghcr.io/fire-devils/filaman-system:v3.11.2
     container_name: filaman
     ports:
       - "7913:8000"
