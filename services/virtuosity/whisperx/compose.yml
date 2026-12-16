@@ -11,7 +11,7 @@ services:
     ports:
       - 8200:8000
     volumes:
-      - "{{ appdata_path }}/whisperx/cache:/root/.cache"
+      - "{{ appdata_path }}/whisperx/cache:/.cache"
     environment:
       - MODEL_TTL_SEC=300
       - HF_TOKEN={{ secret_hf_token }}
