@@ -167,6 +167,10 @@
         - connectivity_check is succeeded
         - my_containers | length > 0
       register: pull_result
+      # Registries (ghcr.io especially) sometimes throttle with "toomanyrequests"
+      retries: 5
+      delay: 60
+      until: pull_result is succeeded
 
     - name: Docker Update
       ansible.builtin.command: "docker compose up -d {{ my_containers }}"
