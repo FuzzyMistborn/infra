@@ -37,6 +37,7 @@
     - "group_vars/all.yaml"
   roles:
     - role: install/snapraid
+      become: true
 
 - name: Install lego/runitor
   hosts: ambition
@@ -45,6 +46,7 @@
     - "group_vars/all.yaml"
   roles:
     - role: install/lego
+      become: true
     - role: install/runitor
       become: true
 
@@ -55,6 +57,7 @@
     - "group_vars/all.yaml"
   roles:
     - role: install/lego
+      become: true
     - role: install/runitor
       become: true
 

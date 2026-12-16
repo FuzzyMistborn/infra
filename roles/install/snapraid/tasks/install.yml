@@ -35,8 +35,8 @@
 
 - name: Determine what needs installing
   ansible.builtin.set_fact:
-    snapraid_needs_install: "{{ snapraid_force_install or snapraid_installed_version.stdout != snapraid_latest_version }}"
-    snapraid_daemon_needs_install: "{{ snapraid_force_install or snapraid_daemon_installed_version.stdout != snapraid_daemon_latest_version }}"
+    snapraid_needs_install: "{{ snapraid_force_install or (snapraid_installed_version.stdout | regex_replace('-[^-]+$', '')) != snapraid_latest_version }}"
+    snapraid_daemon_needs_install: "{{ snapraid_force_install or (snapraid_daemon_installed_version.stdout | regex_replace('-[^-]+$', '')) != snapraid_daemon_latest_version }}"
 
 - name: Create temporary download directory
   ansible.builtin.tempfile:
