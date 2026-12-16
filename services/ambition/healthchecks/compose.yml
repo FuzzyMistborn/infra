@@ -1,7 +1,7 @@
 ---
 services:
   healthchecks:
-    image: ghcr.io/linuxserver/healthchecks:5.0.20261020
+    image: ghcr.io/linuxserver/healthchecks:5.1.20261215
     container_name: healthchecks
     volumes:
       - "{{ appdata_path }}/healthchecks/config:/config"
