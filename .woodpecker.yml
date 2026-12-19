@@ -6,6 +6,7 @@ steps:
       ansible_vault_password:
         from_secret: ansible_vault_password
     commands:
+      - chmod go-w .
       - ansible-galaxy role install -r requirements.yaml
       - ansible-galaxy collection install -r requirements.yaml
       - sed -i '8d' ansible.cfg

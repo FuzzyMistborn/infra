@@ -1,11 +1,15 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "enabledManagers": ["docker-compose"],
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "prConcurrentLimit": 0,
   "prHourlyLimit": 0,
   "rebaseWhen": "conflicted",
-  "baseBranches": ["main"],
+  "baseBranchPatterns": [
+    "main"
+  ],
   "enabled": true,
   "extends": [
     "config:recommended"
@@ -60,8 +64,15 @@
       "internalChecksFilter": "none"
     },
     {
-      "description": "Review these by hand: databases, logins, passwords, DNS and Immich",
-      "matchPackageNames": ["/postgres/", "/pgautoupgrade/", "postgis/", "/mariadb/", "/immich/", "/pocket-id/", "/vaultwarden/", "/adguardhome$/", "/postgis/", "/termix/", "/pgvector/", "/silo-server/"],
+      "description": "llama-swap's version regex maps the release number to major, so every update looks like a major one",
+      "matchPackageNames": ["ghcr.io/mostlygeek/llama-swap"],
+      "matchUpdateTypes": ["major", "minor", "patch", "digest"],
+      "automerge": true,
+      "internalChecksFilter": "none"
+    },
+    {
+      "description": "Review these by hand: databases, passwords and Immich",
+      "matchPackageNames": ["/postgres/", "/pgautoupgrade/", "postgis/", "/mariadb/", "/immich/", "/vaultwarden/", "/postgis/", "/pgvector/"],
       "automerge": false
     }
   ]
