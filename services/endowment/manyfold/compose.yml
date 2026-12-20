@@ -1,7 +1,7 @@
 ---
 services:
   manyfold:
-    image: ghcr.io/manyfold3d/manyfold-solo:0.155.0
+    image: ghcr.io/manyfold3d/manyfold-solo:0.156.0
     container_name: manyfold
     volumes:
       - "{{ appdata_path }}/manyfold:/config"
