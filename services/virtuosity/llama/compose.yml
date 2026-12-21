@@ -1,7 +1,7 @@
 ---
 services:
   llama-swap:
-    image: ghcr.io/mostlygeek/llama-swap:v285-cuda-b13537
+    image: ghcr.io/mostlygeek/llama-swap:v285-cuda-b13559
     container_name: llama-swap
     volumes:
       - /mnt/llms/models:/models:ro
