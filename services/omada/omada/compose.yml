@@ -1,7 +1,7 @@
 ---
 services:
   omada-controller:
-    image: mbentley/omada-controller:6.3
+    image: mbentley/omada-controller:6.4
     container_name: omada-controller
     network_mode: host
     volumes:
