@@ -7,6 +7,7 @@
   "prConcurrentLimit": 0,
   "prHourlyLimit": 0,
   "rebaseWhen": "conflicted",
+  "timezone": "America/New_York",
   "baseBranchPatterns": [
     "main"
   ],
@@ -69,6 +70,16 @@
       "matchUpdateTypes": ["major", "minor", "patch", "digest"],
       "automerge": true,
       "internalChecksFilter": "none"
+    },
+    {
+      "description": "Noisiest releasers: at most every 3 days, each in its own PR",
+      "matchPackageNames": [
+        "ghcr.io/mostlygeek/llama-swap",
+        "ghcr.io/fleshinachair/govee2mqtt-revived",
+        "ghcr.io/fire-devils/filaman-system",
+        "ghcr.io/renovatebot/renovate"
+      ],
+      "schedule": ["* 0-5 */3 * *"]
     },
     {
       "description": "Review these by hand: databases, passwords and Immich",
