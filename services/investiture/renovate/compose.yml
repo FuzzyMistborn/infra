@@ -1,0 +1,24 @@
+---
+services:
+  renovate:
+    image: ghcr.io/renovatebot/renovate:45.43.8
+    container_name: renovate
+    profiles: ["renovate"]
+    environment:
+      - RENOVATE_PLATFORM=github
+      - RENOVATE_TOKEN={{ secret_renovate_github_token }}
+      - RENOVATE_REPOSITORIES=FuzzyMistborn/infra,FuzzyMistborn/nextcloud-docker,FuzzyMistborn/docker-linting,FuzzyMistborn/docker-alpine-skopeo,FuzzyMistborn/fabrial-os
+      - RENOVATE_GIT_AUTHOR=Fuzzy Renovator <github@fuzzymistborn.com>
+      - RENOVATE_IGNORE_PR_AUTHOR=true
+      - RENOVATE_REPOSITORY_CACHE=enabled
+      - RENOVATE_ONBOARDING=false
+      - RENOVATE_REQUIRE_CONFIG=required
+      - LOG_LEVEL=info
+      - 'RENOVATE_HOST_RULES=[{"matchHost":"docker.io","hostType":"docker","username":"fuzzymistborn","password":"{{ secret_dockerhub_token }}"}]'
+    user: "{{ main_uid }}:{{ main_gid }}"
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - "{{ appdata_path }}/renovate/cache:/tmp/renovate/cache"
+    security_opt:
+      - no-new-privileges:true
+    restart: "no"
