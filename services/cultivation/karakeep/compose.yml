@@ -41,7 +41,7 @@ services:
     security_opt:
       - no-new-privileges:true
   karakeep-browser:
-    image: ghcr.io/karakeep-app/karakeep-chrome:158.0.8127.88-r2
+    image: ghcr.io/karakeep-app/karakeep-chrome:159.0.8154.112-r1
     container_name: karakeep-browser
     restart: unless-stopped
     command:
