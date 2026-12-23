@@ -1,7 +1,7 @@
 ---
 services:
   renovate:
-    image: ghcr.io/renovatebot/renovate:45.49.8
+    image: ghcr.io/renovatebot/renovate:45.49.9
     container_name: renovate
     profiles: ["renovate"]
     environment:
