@@ -1,7 +1,7 @@
 ---
 services:
   bambuddy:
-    image: ghcr.io/maziggy/bambuddy:1.4.0
+    image: ghcr.io/maziggy/bambuddy:1.4.1
     container_name: bambuddy
     volumes:
       - "{{ appdata_path }}/bambuddy/data:/app/data"
