@@ -1,7 +1,7 @@
 ---
 services:
   nodered-mcp:
-    image: ghcr.io/fgjcarlos/nodered-mcp:0.13.0
+    image: ghcr.io/fgjcarlos/nodered-mcp:0.14.0
     container_name: nodered-mcp
     ports:
       - 8090:8090
