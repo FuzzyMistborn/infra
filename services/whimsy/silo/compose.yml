@@ -1,7 +1,7 @@
 ---
 services:
   silo:
-    image: ghcr.io/silo-server/silo-server:build-3502
+    image: ghcr.io/silo-server/silo-server:build-3784
     container_name: silo
     devices:
       - /dev/dri/renderD128:/dev/dri/renderD128
