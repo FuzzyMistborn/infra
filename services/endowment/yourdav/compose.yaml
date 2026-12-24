@@ -1,7 +1,7 @@
 ---
 services:
   yourdav:
-    image: ghcr.io/fuzzymistborn/yourdav:0.11.0
+    image: ghcr.io/fuzzymistborn/yourdav:0.12.0
     container_name: yourdav
     ports:
       - 3000:3000
@@ -15,7 +15,6 @@ services:
       - SQLITE_PATH=/app/data/cache.db
       - CACHE_SYNC_TTL_MS=30000
       - DEFAULT_TIMEZONE={{ ntp_timezone }}
-      - NODE_ENV=development
     volumes:
       - "{{ appdata_path }}/yourdav:/app/data"
     networks:
