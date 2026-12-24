@@ -1,7 +1,7 @@
 ---
 services:
   ntfy:
-    image: binwiederhier/ntfy:v2.38.4
+    image: binwiederhier/ntfy:v2.39.0
     container_name: ntfy
     volumes:
       - "{{ appdata_path }}/ntfy/cache:/var/cache/ntfy"
