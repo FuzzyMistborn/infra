@@ -77,7 +77,8 @@
         "ghcr.io/mostlygeek/llama-swap",
         "ghcr.io/fleshinachair/govee2mqtt-revived",
         "ghcr.io/fire-devils/filaman-system",
-        "ghcr.io/renovatebot/renovate"
+        "ghcr.io/renovatebot/renovate",
+        "ghcr.io/silo-server/silo-server"
       ],
       "schedule": ["* 0-5 */3 * *"]
     },
