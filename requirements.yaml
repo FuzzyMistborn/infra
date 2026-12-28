@@ -4,7 +4,7 @@ roles:
   - name: caddy_ansible.caddy_ansible
     src: https://github.com/caddy-ansible/caddy-ansible.git
     scm: git
-    version: v3.2.0
+    version: v3.3.0
   - name: grog.package
     src: https://github.com/GROG/ansible-role-package.git
     scm: git
@@ -12,11 +12,11 @@ roles:
   - name: geerlingguy.docker
     src: https://github.com/geerlingguy/ansible-role-docker.git
     scm: git
-    version: "8.0.0"
+    version: "8.0.1"
   - name: geerlingguy.ntp
     src: https://github.com/geerlingguy/ansible-role-ntp.git
     scm: git
-    version: "4.0.0"
+    version: "4.0.1"
   - name: geerlingguy.nfs
     src: https://github.com/geerlingguy/ansible-role-nfs.git
     scm: git
