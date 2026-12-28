@@ -89,11 +89,6 @@
       "description": "Review these by hand: databases, passwords and Immich",
       "matchPackageNames": ["/postgres/", "/pgautoupgrade/", "postgis/", "/mariadb/", "/immich/", "/vaultwarden/", "/postgis/", "/pgvector/"],
       "automerge": false
-    },
-    {
-      "description": "Review Ansible roles and collections by hand: they run against hosts and CI only lints",
-      "matchManagers": ["ansible-galaxy"],
-      "automerge": false
     }
   ]
 }
