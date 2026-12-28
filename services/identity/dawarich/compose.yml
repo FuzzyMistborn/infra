@@ -1,13 +1,12 @@
 ---
 services:
   dawarich-app:
-    image: freikin/dawarich:1.26.1
+    image: freikin/dawarich:1.26.6
     container_name: dawarich-app
     volumes:
       - "{{ appdata_path }}/dawarich/public:/var/app/public"
       - "{{ appdata_path }}/dawarich/imports:/var/app/tmp/imports/watched"
       - "{{ appdata_path }}/dawarich/storage:/var/app/storage"
-      - "{{ appdata_path }}/dawarich/db:/dawarich_db_data"
     ports:
       - 3000:3000
     environment:
@@ -49,10 +48,10 @@ services:
       - no-new-privileges:true
     restart: unless-stopped
   dawarich-db:
-    image: postgis/postgis:17-3.7-alpine
+    image: postgis/postgis:19-3.7-alpine
     container_name: dawarich-db
     volumes:
-      - "{{ appdata_path }}/dawarich/db:/var/lib/postgresql/data"
+      - "{{ appdata_path }}/dawarich/db19:/var/lib/postgresql"
       - "{{ appdata_path }}/dawarich/shared:/var/shared"
       - "{{ appdata_path }}/dawarich/postgresql.conf:/etc/postgresql/postgresql.conf"
     environment:
@@ -64,8 +63,8 @@ services:
       - dawarich-net
     security_opt:
       - no-new-privileges:true
-    mem_limit: 500M
-    memswap_limit: 500M
+    mem_limit: 2G
+    memswap_limit: 2G
     shm_size: 1G
     restart: unless-stopped
   dawarich-redis:
@@ -84,7 +83,7 @@ services:
       - no-new-privileges:true
     restart: unless-stopped
   dawarich-sidekiq:
-    image: freikin/dawarich:1.26.1
+    image: freikin/dawarich:1.26.6
     container_name: dawarich-sidekiq
     volumes:
       - "{{ appdata_path }}/dawarich/public:/var/app/public"
