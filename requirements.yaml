@@ -16,7 +16,7 @@ roles:
   - name: geerlingguy.ntp
     src: https://github.com/geerlingguy/ansible-role-ntp.git
     scm: git
-    version: "4.0.0"
+    version: "4.0.1"
   - name: geerlingguy.nfs
     src: https://github.com/geerlingguy/ansible-role-nfs.git
     scm: git
