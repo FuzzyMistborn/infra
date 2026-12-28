@@ -1,14 +1,47 @@
 ---
+# Installed from git so CI doesn't depend on Ansible Galaxy. Keep every version pinned.
 roles:
-  - src: caddy_ansible.caddy_ansible
-  - src: grog.package
-  - src: geerlingguy.docker
-  - src: geerlingguy.ntp
-  - src: geerlingguy.nfs
-  - src: geerlingguy.pip
-  - src: geerlingguy.samba
+  - name: caddy_ansible.caddy_ansible
+    src: https://github.com/caddy-ansible/caddy-ansible.git
+    scm: git
+    version: v3.2.0
+  - name: grog.package
+    src: https://github.com/GROG/ansible-role-package.git
+    scm: git
+    version: v1.4.1
+  - name: geerlingguy.docker
+    src: https://github.com/geerlingguy/ansible-role-docker.git
+    scm: git
+    version: "8.0.0"
+  - name: geerlingguy.ntp
+    src: https://github.com/geerlingguy/ansible-role-ntp.git
+    scm: git
+    version: "4.0.0"
+  - name: geerlingguy.nfs
+    src: https://github.com/geerlingguy/ansible-role-nfs.git
+    scm: git
+    version: "2.1.1"
+  - name: geerlingguy.pip
+    src: https://github.com/geerlingguy/ansible-role-pip.git
+    scm: git
+    version: "3.1.2"
+  - name: geerlingguy.samba
+    src: https://github.com/geerlingguy/ansible-role-samba.git
+    scm: git
+    version: "1.3.0"
 
+# CI installs these with --no-deps, so list collection dependencies here too.
 collections:
-  - community.docker
-  - ansible.posix
-  - community.general
+  - name: https://github.com/ansible-collections/community.docker.git
+    type: git
+    version: "5.4.0"
+  # Required by community.docker
+  - name: https://github.com/ansible-collections/community.library_inventory_filtering.git
+    type: git
+    version: "1.1.5"
+  - name: https://github.com/ansible-collections/ansible.posix.git
+    type: git
+    version: "2.2.2"
+  - name: https://github.com/ansible-collections/community.general.git
+    type: git
+    version: "13.5.0"

@@ -8,7 +8,7 @@ steps:
     commands:
       - chmod go-w .
       - ansible-galaxy role install -r requirements.yaml
-      - ansible-galaxy collection install -r requirements.yaml
+      - ansible-galaxy collection install -r requirements.yaml --no-deps
       - sed -i '8d' ansible.cfg
       - echo $ansible_vault_password > .vault-password
       - ANSIBLE_VAULT_PASSWORD_FILE=.vault-password ansible-lint .
