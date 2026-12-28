@@ -24,4 +24,4 @@ cronjobs:
   - name: Renovate
     job: /usr/local/bin/runitor -uuid {{ secret_hc_investiture_renovate }} -- docker compose run --rm renovate
     user: "{{ main_username }}"
-    minute: "*/20"
+    minute: 17
