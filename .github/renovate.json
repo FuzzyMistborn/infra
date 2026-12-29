@@ -20,6 +20,12 @@
   ],
   "packageRules": [
     {
+      "description": "Renovate passes the full git URL to github-tags for Ansible collections, which needs owner/repo",
+      "matchManagers": ["ansible-galaxy"],
+      "matchDatasources": ["github-tags"],
+      "overridePackageName": "{{{replace '^https://github[.]com/|[.]git$' '' packageName}}}"
+    },
+    {
       "matchPackageNames": ["/immich-app/postgres/"],
       "enabled": false
     },
