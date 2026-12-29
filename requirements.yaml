@@ -34,7 +34,7 @@ roles:
 collections:
   - name: https://github.com/ansible-collections/community.docker.git
     type: git
-    version: "5.4.0"
+    version: "5.4.2"
   # Required by community.docker
   - name: https://github.com/ansible-collections/community.library_inventory_filtering.git
     type: git
