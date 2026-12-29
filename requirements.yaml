@@ -44,4 +44,4 @@ collections:
     version: "2.2.2"
   - name: https://github.com/ansible-collections/community.general.git
     type: git
-    version: "13.5.2"
+    version: "14.1.0"
