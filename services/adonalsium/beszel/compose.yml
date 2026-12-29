@@ -1,7 +1,7 @@
 ---
 services:
   beszel:
-    image: ghcr.io/henrygd/beszel/beszel:0.21.2
+    image: ghcr.io/henrygd/beszel/beszel:0.22.0
     container_name: beszel
     restart: unless-stopped
     environment:
