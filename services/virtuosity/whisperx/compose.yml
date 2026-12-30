@@ -1,15 +1,16 @@
 ---
 services:
   whisperx:
-    image: ghcr.io/fuzzymistborn/whisperx-api:main
+    image: ghcr.io/fuzzymistborn/whisperx-api:1.20261229.45
     container_name: whisperx
     deploy:
       resources:
         reservations:
           devices:
             - capabilities: [gpu]
-    ports:
-      - 8200:8000
+    network_mode: service:whisperx-ts
+    depends_on:
+      - whisperx-ts
     volumes:
       - "{{ appdata_path }}/whisperx/cache:/.cache"
     environment:
@@ -24,7 +25,12 @@ services:
   whisperx-ts:
     image: ghcr.io/tailscale/tailscale:v1.106.6
     container_name: whisperx-ts
-    network_mode: service:whisperx
+    ports:
+      - 8200:8000
+    networks:
+      default:
+        aliases:
+          - whisperx
     privileged: true
     cap_add:
       - net_admin

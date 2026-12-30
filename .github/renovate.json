@@ -66,6 +66,10 @@
       "versioning": "regex:^build-(?<major>\\d+)$"
     },
     {
+      "matchPackageNames": ["ghcr.io/fuzzymistborn/whisperx-api"],
+      "versioning": "regex:^(?<major>1)\\.(?<minor>\\d{8})\\.(?<patch>\\d+)$"
+    },
+    {
       "description": "Auto-merge non-major updates. The 2 day wait only applies where a release date is known (Docker Hub, not ghcr.io)",
       "matchUpdateTypes": ["minor", "patch", "digest"],
       "automerge": true,
