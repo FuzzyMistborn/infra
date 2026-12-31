@@ -1,0 +1,26 @@
+---
+services:
+  opentodo:
+    image: ghcr.io/opentodoapp/opentodo:1.33.0
+    container_name: opentodo
+    volumes:
+      - "{{ appdata_path }}/opentodo/data:/data"
+    ports:
+      - 8080:8080
+    environment:
+      - TZ={{ ntp_timezone }}
+      - OPENTODO_BASE_URL=https://tasks.{{ secret_personal_internal_url }}
+      - OPENTODO_ALLOW_SIGNUP=false
+      - OPENTODO_LOG_LEVEL=info
+      - OPENTODO_OIDC_ISSUER=https://id.{{ secret_personal_url }}
+      - OPENTODO_OIDC_CLIENT_ID={{ secret_opentodo_oidc_client_id }}
+      - OPENTODO_OIDC_CLIENT_SECRET={{ secret_opentodo_oidc_client_secret }}
+      - OPENTODO_OIDC_DISPLAY_NAME=Pocket-ID
+    networks:
+      - opentodo-net
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+networks:
+  opentodo-net:

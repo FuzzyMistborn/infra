@@ -61,7 +61,7 @@
 		X-Content-Type-Options "nosniff"
 		X-Robots-Tag noindex,nofollow
 		Referrer-Policy "same-origin"
-		Content-Security-Policy "frame-ancestors {{ secret_personal_url }} *.{{ secret_personal_url }}"
+		Content-Security-Policy "frame-ancestors 'self' {{ secret_personal_url }} *.{{ secret_personal_url }}"
 		-Server
 		Permissions-Policy "geolocation=(self {{ secret_personal_url }} *.{{ secret_personal_url }}), microphone=()"
 	}
@@ -384,6 +384,12 @@ mxbit.{{ secret_personal_internal_url }} {
 # Nodered
 nodered.{{ secret_personal_internal_url }} {
 	reverse_proxy http://192.168.30.5:1880
+	tls /home/{{ main_username }}/lego/certificates/internal.crt /home/{{ main_username }}/lego/certificates/internal.key
+	import headers
+}
+# OpenTodo
+tasks.{{ secret_personal_internal_url }} {
+	reverse_proxy http://192.168.50.21:8080
 	tls /home/{{ main_username }}/lego/certificates/internal.crt /home/{{ main_username }}/lego/certificates/internal.key
 	import headers
 }

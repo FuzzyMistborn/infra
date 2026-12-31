@@ -9,6 +9,17 @@
     - docker
     - scripts
 
+# The OpenTodo image runs as nonroot (65532), so it must own its data directory
+- name: Create OpenTodo data directory
+  ansible.builtin.file:
+    path: "{{ appdata_path }}/{{ item.path }}"
+    state: directory
+    owner: "{{ item.owner }}"
+    group: "{{ item.group }}"
+  loop:
+    - { path: opentodo, owner: "{{ main_username }}", group: "{{ main_groupname }}" }
+    - { path: opentodo/data, owner: "65532", group: "65532" }
+
 ### Microsoft fonts (mounted into Collabora)
 - name: Accept MS core fonts EULA
   ansible.builtin.debconf:
