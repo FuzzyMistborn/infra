@@ -10,6 +10,32 @@
         upgrade: "yes"
         autoremove: true
 
+- name: Reboot if the Nvidia driver changed
+  hosts: virtuosity
+  become: true
+  tasks:
+    - name: Get loaded Nvidia module version
+      ansible.builtin.command: cat /sys/module/nvidia/version
+      register: nvidia_loaded
+      changed_when: false
+      failed_when: false # module not loaded: counts as a mismatch
+      check_mode: false
+
+    - name: Get installed Nvidia module version
+      ansible.builtin.command: modinfo -F version nvidia
+      register: nvidia_installed
+      changed_when: false
+      check_mode: false
+
+    - name: Reboot to load the new driver
+      ansible.builtin.reboot:
+        reboot_timeout: 600
+      when: nvidia_loaded.stdout != nvidia_installed.stdout
+
+    - name: Check the GPU works
+      ansible.builtin.command: nvidia-smi
+      changed_when: false
+
 - name: Update all packages (debian)
   hosts: adonalsium ishap
   vars_files:
