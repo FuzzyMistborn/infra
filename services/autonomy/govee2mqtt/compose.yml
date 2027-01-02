@@ -1,7 +1,7 @@
 ---
 services:
   govee2mqtt:
-    image: ghcr.io/fleshinachair/govee2mqtt-revived:2026.12.31.1206
+    image: ghcr.io/fleshinachair/govee2mqtt-revived:2027.01.02.0844
     container_name: govee2mqtt
     network_mode: host
     volumes:
